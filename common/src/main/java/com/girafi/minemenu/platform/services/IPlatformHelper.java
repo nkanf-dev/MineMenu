@@ -1,5 +1,7 @@
 package com.girafi.minemenu.platform.services;
 
+import com.girafi.minemenu.network.packet.server.PacketUseItem;
+
 public interface IPlatformHelper {
 
     /**
@@ -23,6 +25,8 @@ public interface IPlatformHelper {
      * @return True if in a development environment, false otherwise.
      */
     boolean isDevelopmentEnvironment();
+
+    void sendPacketUseItem(int slot);
 
     /**
      * Gets the name of the environment type as a string.

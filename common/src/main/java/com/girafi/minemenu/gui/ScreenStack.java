@@ -11,7 +11,7 @@ public class ScreenStack {
 
     public static void push(Screen screen) {
         GUI_LIST.add(0, screen);
-        Minecraft.getInstance().setScreen(screen);
+        Minecraft.getInstance().gui.setScreen(screen);
     }
 
     public static void pop() {
@@ -19,9 +19,9 @@ public class ScreenStack {
             GUI_LIST.remove(0);
         }
         if (GUI_LIST.size() > 0) {
-            Minecraft.getInstance().setScreen(GUI_LIST.get(0));
+            Minecraft.getInstance().gui.setScreen(GUI_LIST.get(0));
         } else {
-            Minecraft.getInstance().setScreen(null);
+            Minecraft.getInstance().gui.setScreen(null);
         }
     }
 }

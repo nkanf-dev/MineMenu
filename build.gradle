@@ -9,8 +9,10 @@ registrationUtils {
     group 'com.girafi.minemenu.registration'
     projects {
         Common { type 'common'; project ':common' }
-        Fabric { type 'fabric'; project ':fabric' }
         NeoForge { type 'neoforge'; project ':neoforge' }
+        if (project(':').findProject(':fabric') != null) {
+            Fabric { type 'fabric'; project ':fabric' }
+        }
     }
 }
 

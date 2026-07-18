@@ -1,8 +1,8 @@
 package com.girafi.minemenu.network.packet.server;
 
 import com.girafi.minemenu.Constants;
-import commonnetwork.networking.data.PacketContext;
-import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.Identifier;
@@ -21,30 +21,24 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 
-public class PacketUseItem {
-    public static final Identifier CHANNEL = Identifier.fromNamespaceAndPath(Constants.MOD_ID, "packet_use_item");
-    public static final StreamCodec<FriendlyByteBuf, PacketUseItem> STREAM_CODEC = StreamCodec.ofMember(PacketUseItem::encode, PacketUseItem::new);
-    private int slot;
+public record PacketUseItem(int slot) implements CustomPacketPayload {
+    public static final Type<PacketUseItem> TYPE = new Type<>(Identifier.fromNamespaceAndPath(Constants.MOD_ID, "packet_use_item"));
+    public static final StreamCodec<RegistryFriendlyByteBuf, PacketUseItem> STREAM_CODEC = StreamCodec.composite(
+            ByteBufCodecs.VAR_INT,
+            PacketUseItem::slot,
+            PacketUseItem::new
+    );
 
-    public PacketUseItem(int slot) {
-        this.slot = slot;
+    @Override
+    public Type<? extends CustomPacketPayload> type() {
+        return TYPE;
     }
 
-    public PacketUseItem(FriendlyByteBuf buf) {
-        this.slot = buf.readInt();
-    }
-
-    public static CustomPacketPayload.Type<CustomPacketPayload> type() {
-        return new CustomPacketPayload.Type<>(CHANNEL);
-    }
-
-    public static void encode(PacketUseItem pingPacket, FriendlyByteBuf buf) {
-        buf.writeInt(pingPacket.slot);
-    }
-
-    public static void handle(PacketContext<PacketUseItem> ctx) {
-        ServerPlayer player = ctx.sender();
-        ItemStack slotStack = player.getInventory().getItem(ctx.message().slot);
+    public static void handleOnServer(PacketUseItem packet, ServerPlayer player) {
+        if (packet.slot < 0 || packet.slot >= player.getInventory().getContainerSize()) {
+            return;
+        }
+        ItemStack slotStack = player.getInventory().getItem(packet.slot);
         ItemStack heldSaved = player.getMainHandItem();
         InteractionHand hand = InteractionHand.MAIN_HAND;
         EquipmentSlot slot = getSlotFromHand(hand);
@@ -57,7 +51,7 @@ public class PacketUseItem {
             InteractionResult use = heldItem.use(player.level(), player, hand);
             if (use.consumesAction()) {
                 if (heldItem.getItem() instanceof BucketItem) {
-                    player.getInventory().getNonEquipmentItems().set(ctx.message().slot, new ItemStack(Items.BUCKET));
+                    player.getInventory().getNonEquipmentItems().set(packet.slot, new ItemStack(Items.BUCKET));
                 }
             }
         }

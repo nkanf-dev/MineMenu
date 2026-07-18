@@ -1,8 +1,6 @@
 package com.girafi.minemenu;
 
 import com.girafi.minemenu.data.json.MenuLoader;
-import com.girafi.minemenu.network.packet.server.PacketUseItem;
-import commonnetwork.api.Network;
 import net.minecraft.core.RegistryAccess;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -20,7 +18,6 @@ public class MineMenuCommon {
     }
 
     public static void registerPackets() {
-        Network.registerPacket(PacketUseItem.type(), PacketUseItem.class, PacketUseItem.STREAM_CODEC, PacketUseItem::handle);
     }
 
     public static void setupMenuLoader(RegistryAccess registryAccess) {

@@ -1,7 +1,7 @@
 package com.girafi.minemenu.data.click;
 
 import com.girafi.minemenu.network.packet.server.PacketUseItem;
-import commonnetwork.api.Dispatcher;
+import com.girafi.minemenu.platform.Services;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.world.InteractionHand;
@@ -33,7 +33,7 @@ public class ClickActionUseItem implements ClickAction.IClickAction {
 
                 if (!stack.isEmpty() && ItemStack.isSameItem(this.stack, stack)) {
                     stack.use(player.level(), player, InteractionHand.MAIN_HAND);
-                    Dispatcher.sendToServer(new PacketUseItem(i));
+                    Services.PLATFORM.sendPacketUseItem(i);
                 }
             }
         }

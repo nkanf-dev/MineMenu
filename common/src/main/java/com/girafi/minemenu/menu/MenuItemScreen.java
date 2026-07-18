@@ -61,15 +61,15 @@ public class MenuItemScreen extends Screen {
                 RadialMenu.getActiveArray()[slot] = EditSessionData.toMenuItem();
             }
             MenuLoader.save(MineMenuCommon.menuFile);
-            Minecraft.getInstance().setScreen(null);
+            Minecraft.getInstance().gui.setScreen(null);
         }).bounds(this.width / 2 - 4 - 150, this.height - 60, 100, 20).build());
-        addRenderableWidget(this.buttonCancel = Button.builder(Component.translatable("gui.cancel"), (screen) -> Minecraft.getInstance().setScreen(null)).bounds(this.width / 2 + 4 + 50, this.height - 60, 100, 20).build());
+        addRenderableWidget(this.buttonCancel = Button.builder(Component.translatable("gui.cancel"), (screen) -> Minecraft.getInstance().gui.setScreen(null)).bounds(this.width / 2 + 4 + 50, this.height - 60, 100, 20).build());
         addRenderableWidget(this.buttonDelete = Button.builder(Component.translatable("gui.delete"), (screen) -> {
             if (RadialMenu.getActiveArray()[slot] != null) {
                 RadialMenu.getActiveArray()[slot].onRemoved();
                 RadialMenu.getActiveArray()[slot] = null;
                 MenuLoader.save(MineMenuCommon.menuFile);
-                Minecraft.getInstance().setScreen(null);
+                Minecraft.getInstance().gui.setScreen(null);
             }
         }).bounds(this.width / 2 - 50, this.height - 60, 100, 20).build());
         addRenderableWidget(this.buttonPickIcon = new ItemButton(this.width / 2 - 4 - 40, this.height / 2, 20, 20, new ItemStack(Blocks.STONE), (screen) -> ScreenStack.push(new PickIconScreen())));

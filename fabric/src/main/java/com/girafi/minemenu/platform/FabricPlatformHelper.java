@@ -1,6 +1,8 @@
 package com.girafi.minemenu.platform;
 
+import com.girafi.minemenu.network.packet.server.PacketUseItem;
 import com.girafi.minemenu.platform.services.IPlatformHelper;
+import commonnetwork.api.Dispatcher;
 import net.fabricmc.loader.api.FabricLoader;
 
 public class FabricPlatformHelper implements IPlatformHelper {
@@ -20,5 +22,10 @@ public class FabricPlatformHelper implements IPlatformHelper {
     public boolean isDevelopmentEnvironment() {
 
         return FabricLoader.getInstance().isDevelopmentEnvironment();
+    }
+
+    @Override
+    public void sendPacketUseItem(int slot) {
+        Dispatcher.sendToServer(new PacketUseItem(slot));
     }
 }

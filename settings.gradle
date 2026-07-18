@@ -45,5 +45,10 @@ plugins {
 // This should match the folder name of the project, or else IDEA may complain (see https://youtrack.jetbrains.com/issue/IDEA-317606)
 rootProject.name = 'MineMenu'
 include('common')
-include('fabric')
 include('neoforge')
+
+// Fabric remains available as a source/module, but is opt-in because its
+// historical networking artifact has no published Minecraft 26.2 coordinate.
+if (gradle.startParameter.projectProperties.containsKey('includeFabric')) {
+    include('fabric')
+}
