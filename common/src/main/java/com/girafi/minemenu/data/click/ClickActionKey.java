@@ -6,7 +6,7 @@ import net.minecraft.client.Minecraft;
 
 public class ClickActionKey implements ClickAction.IClickAction {
     public final String key;
-    public static boolean toggle;
+    public final boolean toggle;
 
     public ClickActionKey(String key, boolean toggle) {
         this.key = key;

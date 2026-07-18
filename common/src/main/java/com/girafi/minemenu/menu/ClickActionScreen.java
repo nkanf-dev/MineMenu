@@ -49,6 +49,8 @@ public class ClickActionScreen extends Screen {
         super(Component.translatable("mine_menu.actionScreen.title"));
         ClickActionScreen.keyBinding = null;
         ClickActionScreen.item = ItemStack.EMPTY;
+        ClickActionScreen.toggle = false;
+        ClickActionScreen.clipboard = false;
     }
 
     @Override
@@ -71,6 +73,10 @@ public class ClickActionScreen extends Screen {
             mode = ClickAction.ITEM_USE.ordinal();
         } else {
             mode = EditSessionData.clickAction != null ? EditSessionData.clickAction.getClickAction().ordinal() : 0;
+        }
+
+        if (EditSessionData.clickAction instanceof ClickActionKey action) {
+            toggle = action.toggle;
         }
 
         addRenderableWidget(this.buttonConfirm = Button.builder(Component.translatable("gui.done"), (screen) -> {
@@ -124,7 +130,6 @@ public class ClickActionScreen extends Screen {
         }
         addRenderableWidget(this.keybindToggleButton = Button.builder(keyToggleString, (screen) -> {
             toggle = !toggle;
-            ClickActionKey.toggle = toggle;
             keybindToggleButton.setMessage(Component.translatable(toggle ? "mine_menu.toggle" : "mine_menu.press"));
         }).bounds(this.width / 2 - 75, 80, 150, 20).build());
 

@@ -12,14 +12,14 @@ import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.input.MouseButtonInfo;
 import org.lwjgl.glfw.GLFW;
 
-import java.util.ArrayList;
 import java.util.Iterator;
-import java.util.List;
+import java.util.LinkedHashSet;
+import java.util.Set;
 
 public class KeyboardHandlerHelper {
     public static final KeyboardHandlerHelper INSTANCE = new KeyboardHandlerHelper();
     private static boolean lastWheelState = false;
-    private static final List<KeyMapping> FIRED_KEYS = new ArrayList<>();
+    private static final Set<KeyMapping> FIRED_KEYS = new LinkedHashSet<>();
     private static boolean ignoreNextTick = false;
 
     private KeyboardHandlerHelper() {
